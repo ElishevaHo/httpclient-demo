@@ -1,0 +1,14 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable,inject } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Users {
+  private http = inject(HttpClient);  
+  
+
+  getUsers() {
+    return this.http.get<any[]>('https://jsonplaceholder.typicode.com/users');
+  }
+}

@@ -1,0 +1,51 @@
+<!-- @if (isLoading) {
+    <p>טוען נתונים...</p>
+}
+
+@if (errorMessage) {
+    <p>אירעה שגיאה בטעינת הנתונים: {{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage) {
+   <ul>
+    @for (user of users; track user.id) {
+      <li>
+        <strong>{{ user.name }}</strong><br>
+        Username: {{ user.username }}<br>
+        Email: {{ user.email }}
+      </li>
+    }
+  </ul>
+} -->
+
+
+
+<div class="container">
+
+  <h2>רשימת משתמשים</h2>
+
+  @if (isLoading) {
+    <div class="loading">
+      ⏳ טוען נתונים...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!isLoading && !errorMessage) {
+    <div class="users-grid">
+      @for (user of users; track user.id) {
+        <div class="user-card">
+          <h3>{{ user.name }}</h3>
+          <p><strong>Username:</strong> {{ user.username }}</p>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+        </div>
+      }
+    </div>
+  }
+
+</div>
